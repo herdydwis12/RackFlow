@@ -1,0 +1,921 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #F7F8FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F9FAFB;
+  --border-default: #E4E7EC;
+  --border-strong: #D0D5DD;
+  --ink-primary: #101828;
+  --ink-secondary: #475467;
+  --ink-muted: #667085;
+  --brand-primary: #15803D;
+  --brand-primary-hover: #166534;
+  --brand-soft: #ECFDF3;
+  --brand-border: #86EFAC;
+  --status-warn-bg: #FFF7ED;
+  --status-warn-fg: #C2410C;
+  --status-info-bg: #EFF6FF;
+  --status-info-fg: #1D4ED8;
+  --status-danger-bg: #FEF3F2;
+  --status-danger-fg: #B42318;
+  --background: var(--bg-canvas);
+  --foreground: var(--ink-primary);
+  --accent: var(--brand-primary);
+  --accent-ink: #FFFFFF;
+  --quarantine: #C2410C;
+  --surface-muted: var(--bg-subtle);
+  --border-subtle: var(--border-default);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar halus dan tidak mengganggu */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D0D5DD;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #98A2B3;
+}
+
+input,
+textarea,
+select {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+/* Presisi teks dropdown di tengah vertikal pada Windows Chromium / Safari / Firefox */
+@layer base {
+  select {
+    vertical-align: middle;
+    line-height: 1.25;
+    padding-top: 0.375rem;
+    padding-bottom: 0.375rem;
+  }
+}
+
+/* Touch ergonomics + pointer affordances */
+a[href],
+button:not(:disabled),
+summary,
+select:not(:disabled),
+label[for],
+input[type="checkbox"]:not(:disabled),
+input[type="radio"]:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+[role="tab"]:not([aria-disabled="true"]),
+[role="switch"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled,
+select:disabled,
+input:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+/* High-contrast visible keyboard focus ring */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid #15803D;
+  outline-offset: 2px;
+}
+
+@keyframes searchGlow {
+  0%, 100% {
+    box-shadow: 0 0 0px 0px rgba(250, 204, 21, 0.95);
+  }
+  50% {
+    box-shadow: 0 0 18px 6px rgba(250, 204, 21, 0.95);
+  }
+}
+
+.search-highlight {
+  animation: searchGlow 0.7s ease-in-out 5;
+  border: 2px solid #eab308 !important;
+  z-index: 15;
+}
+
+/* Tema Natal: Salju Halus & Lampu Hias Berkedip */
+@keyframes xmasSnowFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.78;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(26px, 108vh, 0) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes xmasTwinkle {
+  0%, 100% {
+    opacity: 0.48;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes themeRainFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(14deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.75;
+  }
+  85% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translate3d(-120px, 112vh, 0) rotate(14deg);
+    opacity: 0;
+  }
+}
+
+.xmas-snowflake {
+  animation-name: xmasSnowFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+.theme-raindrop {
+  animation-name: themeRainFall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes themeSway {
+  0%, 100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@keyframes themeSpinSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes themeBuddyFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes themeSparkBurst {
+  0% {
+    transform: rotate(var(--burst-angle, 0deg)) translateY(0px) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(var(--burst-angle, 0deg)) translateY(-34px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+@keyframes themePopIn {
+  0% {
+    transform: translateY(6px) scale(0.92);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.xmas-bulb {
+  animation: xmasTwinkle 2.2s ease-in-out infinite;
+}
+
+.theme-sway {
+  transform-origin: top center;
+  animation: themeSway 2.8s ease-in-out infinite;
+}
+
+.theme-spin-slow {
+  animation: themeSpinSlow 18s linear infinite;
+}
+
+.theme-buddy-float {
+  animation: themeBuddyFloat 2.6s ease-in-out infinite;
+}
+
+.theme-spark-burst {
+  animation: themeSparkBurst 0.65s ease-out forwards;
+}
+
+.theme-pop-in {
+  animation: themePopIn 0.2s ease-out forwards;
+}
+
+.xmas-candy-stripe {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #b91c1c,
+    #b91c1c 8px,
+    #fdfdfd 8px,
+    #fdfdfd 16px,
+    #166534 16px,
+    #166534 24px,
+    #fdfdfd 24px,
+    #fdfdfd 32px
+  );
+}
+
+/* ==========================================================================
+   LEGACY SWITCHES (1:1 dari legacy-apps-script/css.html)
+   1. .legacy-switch2      -> Tombol Depan / Belakang di SHUFFLE
+   2. .legacy-monster-*    -> Tombol Monster Depan / Belakang di INBOUND
+   3. .legacy-suhu-*       -> Tombol Suhu 25 / 30 (Bulan-Bintang / Matahari-Awan)
+   ========================================================================== */
+
+/* 1. SHUFFLE: BUTTON DEPAN / BELAKANG (.switch2) */
+.legacy-switch2 {
+  --_switch-bg-clr: #618764;
+  --_switch-padding: 4px;
+  --_slider-bg-clr: #9CB080;
+  --_slider-bg-clr-on: #2B5748;
+  --_slider-txt-clr: #ffffff;
+  --_label-padding: 1rem 2rem;
+  --_switch-easing: cubic-bezier(0.47, 1.64, 0.41, 0.8);
+  color: #ffffff;
+  width: fit-content;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: center;
+  position: relative;
+  border-radius: 9999px;
+  cursor: pointer;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.legacy-switch2 input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.legacy-switch2 > span {
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 1px;
+  display: grid;
+  place-content: center;
+  transition: opacity 300ms ease-in-out 150ms;
+  padding: var(--_label-padding);
+  white-space: nowrap;
+}
+
+.legacy-switch2::before,
+.legacy-switch2::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  transition: inset 150ms ease-in-out;
+}
+
+.legacy-switch2::before {
+  background-color: var(--_slider-bg-clr);
+  inset: var(--_switch-padding) 50% var(--_switch-padding) var(--_switch-padding);
+  transition:
+    inset 500ms var(--_switch-easing),
+    background-color 500ms ease-in-out;
+  z-index: -1;
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.3),
+    0 1px rgba(255, 255, 255, 0.3);
+}
+
+.legacy-switch2::after {
+  background-color: var(--_switch-bg-clr);
+  inset: 0;
+  z-index: -2;
+}
+
+.legacy-switch2:has(input:focus-visible)::after {
+  inset: -0.25rem;
+  outline: 2px solid #15803D;
+  outline-offset: 2px;
+}
+
+.legacy-switch2:has(input:checked):hover > span:first-of-type,
+.legacy-switch2:has(input:not(:checked)):hover > span:last-of-type {
+  opacity: 1;
+  transition-delay: 0ms;
+  transition-duration: 100ms;
+}
+
+.legacy-switch2:has(input:checked):hover::before {
+  inset: var(--_switch-padding) var(--_switch-padding) var(--_switch-padding) 45%;
+}
+
+.legacy-switch2:has(input:not(:checked)):hover::before {
+  inset: var(--_switch-padding) 45% var(--_switch-padding) var(--_switch-padding);
+}
+
+.legacy-switch2:has(input:checked)::before {
+  background-color: var(--_slider-bg-clr-on);
+  inset: var(--_switch-padding) var(--_switch-padding) var(--_switch-padding) 50%;
+}
+
+.legacy-switch2 > span:last-of-type,
+.legacy-switch2 > input:checked + span:first-of-type {
+  opacity: 0.75;
+}
+
+.legacy-switch2 > input:checked ~ span:last-of-type {
+  opacity: 1;
+}
+
+/* 2. INBOUND: MONSTER BUTTON */
+.legacy-monster-wrapper {
+  transform: scale(0.7);
+  transform-origin: center bottom;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  margin-top: -18px;
+  margin-bottom: 10px;
+}
+
+.legacy-machine-container {
+  position: relative;
+  width: 200px;
+  height: 120px;
+}
+
+.legacy-toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.legacy-box {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 70px;
+  background: #2c3e50;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  box-shadow: 0 10px 0 #1a252f;
+}
+
+.legacy-btn {
+  width: 120px;
+  height: 40px;
+  background: #e74c3c;
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #ffffff;
+  font-size: 16px;
+  line-height: 1;
+  font-weight: 900;
+  font-family: sans-serif;
+  border-bottom: 4px solid #c0392b;
+  z-index: 10;
+  user-select: none;
+  -webkit-user-select: none;
+  position: relative;
+}
+
+.legacy-toggle-input:focus-visible ~ .legacy-box .legacy-btn {
+  outline: 3px solid #facc15;
+  outline-offset: 3px;
+}
+
+.legacy-btn-text-on {
+  display: none;
+}
+
+.legacy-toggle-input:checked ~ .legacy-box .legacy-btn-text-off {
+  display: none;
+}
+
+.legacy-toggle-input:checked ~ .legacy-box .legacy-btn-text-on {
+  display: block;
+}
+
+.legacy-toggle-input:checked ~ .legacy-box .legacy-btn {
+  background: #2ecc71;
+  border-bottom-color: #27ae60;
+}
+
+.legacy-lid {
+  position: absolute;
+  top: 40px;
+  left: 20px;
+  width: 80px;
+  height: 8px;
+  background: #34495e;
+  border-radius: 4px;
+  z-index: 4;
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+
+.legacy-toggle-input:checked ~ .legacy-lid {
+  transform: rotate(-110deg);
+}
+
+.legacy-monster {
+  position: absolute;
+  top: 50px;
+  left: 40px;
+  width: 60px;
+  height: 60px;
+  background: #2ecc71;
+  border-radius: 25px 25px 5px 5px;
+  z-index: 2;
+  transition: top 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  display: flex;
+  justify-content: center;
+  padding-top: 10px;
+}
+
+.legacy-toggle-input:checked ~ .legacy-monster {
+  top: -15px;
+}
+
+.legacy-monster-eye {
+  width: 14px;
+  height: 14px;
+  background: #ffffff;
+  border-radius: 50%;
+  margin: 0 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.legacy-pupil {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: #000000;
+  border-radius: 50%;
+  left: 4px;
+  top: 4px;
+  animation: legacyEyeMove 3s infinite alternate;
+}
+
+.legacy-arm-wrapper {
+  position: absolute;
+  width: 18px;
+  height: 50px;
+  left: 105px;
+  top: 50px;
+  z-index: 20;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.legacy-arm {
+  width: 100%;
+  height: 100%;
+  background: #27ae60;
+  border-radius: 10px;
+  opacity: 0;
+}
+
+.legacy-toggle-input:checked ~ .legacy-arm-wrapper {
+  pointer-events: auto;
+  animation: legacyPushBack 0.6s 0.4s forwards;
+}
+
+.legacy-toggle-input:checked ~ .legacy-arm-wrapper .legacy-arm {
+  animation: legacyArmFade 0.6s 0.4s forwards;
+}
+
+@keyframes legacyPushBack {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-65px);
+  }
+  100% {
+    transform: translateY(-65px);
+  }
+}
+
+@keyframes legacyArmFade {
+  0% {
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes legacyEyeMove {
+  0% {
+    transform: translate(-2px, 0);
+  }
+  100% {
+    transform: translate(2px, 0);
+  }
+}
+
+/* 3. SHUFFLE & EYE: SUHU BUTTON (25 = Bulan & Bintang, 30 = Matahari & Awan) */
+.legacy-suhu-switch {
+  position: relative;
+  display: inline-block;
+  width: 90px;
+  height: 40px;
+  border: 1px solid rgb(58, 58, 58);
+  border-radius: 22px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.legacy-suhu-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+  position: absolute;
+}
+
+.legacy-suhu-switch:has(input:focus-visible) {
+  outline: 2px solid #15803D;
+  outline-offset: 2px;
+}
+
+.legacy-suhu-slider {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #000000;
+  border-radius: 20px;
+  transition: 0.4s;
+  overflow: hidden;
+  z-index: 2;
+  display: block;
+}
+
+.legacy-suhu-slider::before {
+  position: absolute;
+  content: "";
+  height: 30px;
+  width: 30px;
+  left: 4px;
+  bottom: 5px;
+  background-color: #ffffff;
+  transition: 1s;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.legacy-moons-hole {
+  position: absolute;
+  inset: 0;
+  opacity: 1;
+  transition: 1s;
+  display: block;
+}
+
+.legacy-moon-hole {
+  position: absolute;
+  border-radius: 50%;
+  transform: translateX(0px);
+  display: block;
+}
+
+.legacy-moon-hole:nth-child(1) {
+  background-color: rgb(85, 85, 85);
+  height: 5px;
+  width: 5px;
+  top: 26px;
+  left: 20px;
+}
+
+.legacy-moon-hole:nth-child(2) {
+  background-color: rgb(85, 85, 85);
+  height: 10px;
+  width: 10px;
+  top: 16px;
+  left: 7px;
+}
+
+.legacy-moon-hole:nth-child(3) {
+  background-color: rgb(85, 85, 85);
+  height: 4px;
+  width: 4px;
+  top: 12px;
+  left: 21px;
+}
+
+.legacy-suhu-switch input:checked + .legacy-suhu-slider {
+  background-color: #62cff0;
+}
+
+.legacy-suhu-switch input:checked + .legacy-suhu-slider::before {
+  transform: translateX(52px);
+  background-color: orange;
+}
+
+.legacy-suhu-switch input:checked + .legacy-suhu-slider .legacy-moons-hole {
+  transform: translateX(52px);
+  opacity: 0;
+}
+
+.legacy-suhu-stars {
+  position: absolute;
+  inset: 0;
+  transition: 1s;
+  transform: translateY(0px);
+  display: block;
+}
+
+.legacy-suhu-star {
+  position: absolute;
+  fill: #ffffff;
+  animation: legacyStarTwinkle 2s infinite;
+  opacity: 1;
+}
+
+.legacy-suhu-star:nth-child(1) {
+  top: 5px;
+  right: 29px;
+  width: 20px;
+  animation-delay: 0.3s;
+}
+
+.legacy-suhu-star:nth-child(2) {
+  top: 18px;
+  right: 9px;
+  width: 15px;
+}
+
+.legacy-suhu-star:nth-child(3) {
+  top: 5px;
+  right: 15px;
+  width: 10px;
+  animation-delay: 0.6s;
+}
+
+.legacy-suhu-star:nth-child(4) {
+  top: 26px;
+  right: 28px;
+  width: 12px;
+  animation-delay: 0.9s;
+}
+
+.legacy-suhu-star:nth-child(5) {
+  top: 2px;
+  right: 50px;
+  width: 8px;
+  animation-delay: 1.2s;
+}
+
+.legacy-suhu-switch input:checked + .legacy-suhu-slider .legacy-suhu-stars {
+  transform: translateY(-32px);
+  opacity: 0;
+}
+
+@keyframes legacyStarTwinkle {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.2);
+  }
+  80% {
+    transform: scale(0.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.legacy-suhu-clouds {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  transition: 1s;
+  transform: translateX(-55px);
+  display: block;
+}
+
+.legacy-suhu-black-clouds {
+  position: absolute;
+  left: 6px;
+  top: 0;
+  bottom: 0;
+  width: 20px;
+  transition: 1s;
+  transform: translateX(-55px);
+  opacity: 0;
+  z-index: 0;
+  display: block;
+}
+
+.legacy-suhu-black-cloud {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #555555;
+  opacity: 0.6;
+  border-radius: 50%;
+  animation: legacyCloudMove 6s infinite;
+  display: block;
+}
+
+.legacy-suhu-black-cloud:nth-child(1) {
+  top: 1px;
+  right: 3px;
+}
+
+.legacy-suhu-black-cloud:nth-child(2) {
+  top: 15px;
+  left: 9px;
+}
+
+.legacy-suhu-black-cloud:nth-child(3) {
+  top: 20px;
+  left: 27px;
+}
+
+.legacy-suhu-switch input:checked + .legacy-suhu-slider .legacy-suhu-black-clouds {
+  transform: translateX(32px);
+  opacity: 1;
+}
+
+.legacy-suhu-cloud {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border-radius: 50%;
+  z-index: 1;
+  animation: legacyCloudMove 6s infinite;
+  display: block;
+}
+
+.legacy-suhu-cloud:nth-child(1) {
+  top: 0;
+  height: 21px;
+  width: 21px;
+  right: 14px;
+}
+
+.legacy-suhu-cloud:nth-child(2) {
+  height: 25px;
+  width: 25px;
+  border-radius: 50%;
+  top: 14px;
+  right: 6px;
+}
+
+.legacy-suhu-cloud:nth-child(3) {
+  height: 23px;
+  width: 23px;
+  top: 28px;
+  left: 4px;
+}
+
+.legacy-suhu-cloud:nth-child(4) {
+  top: 26px;
+  left: 20px;
+}
+
+.legacy-suhu-cloud:nth-child(5) {
+  top: 30px;
+  left: 30px;
+}
+
+.legacy-suhu-cloud:nth-child(6) {
+  top: 27px;
+  left: 46px;
+}
+
+.legacy-suhu-cloud:nth-child(7) {
+  top: 31px;
+  left: 58px;
+}
+
+.legacy-suhu-switch input:checked + .legacy-suhu-slider .legacy-suhu-clouds {
+  transform: translateX(32px);
+  opacity: 1;
+}
+
+@keyframes legacyCloudMove {
+  0% {
+    transform: translateX(-32px);
+  }
+  40% {
+    transform: translateX(-36px);
+  }
+  80% {
+    transform: translateX(-28px);
+  }
+  100% {
+    transform: translateX(-32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-highlight {
+    animation: none;
+    box-shadow: 0 0 0 3px #eab308;
+  }
+  .xmas-snowflake,
+  .theme-raindrop,
+  .theme-sway,
+  .theme-spin-slow,
+  .theme-buddy-float,
+  .theme-spark-burst,
+  .xmas-bulb,
+  .legacy-pupil,
+  .legacy-suhu-star,
+  .legacy-suhu-cloud,
+  .legacy-suhu-black-cloud {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
